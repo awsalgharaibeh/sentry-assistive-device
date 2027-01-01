@@ -31,4 +31,30 @@ Built as a team project.
 ZINC (Zain Jordan), Makerspace and the Crown Prince Foundation.
 
 ## Status
-Hardware details and code will be added.
+The team prototype is a wrist-worn unit with a small screen. The demo code below was written afterwards to show the idea.
+
+## Demo firmware
+`firmware/sentry_demo/sentry_demo.ino` is a **reference sketch written afterwards**. It is not the prototype's code, the hardware is assumed and it has not been tested on hardware.
+
+```mermaid
+flowchart LR
+  M[Microphone<br>GPIO 34] --> E[ESP32<br>compare with room noise]
+  E -- GPIO 25 --> V[Vibration motor]
+  E -- I2C --> D[Small display]
+```
+
+| Part | Note |
+|---|---|
+| ESP32 board | Any common development board |
+| Analog microphone module | For example MAX4466 |
+| Coin vibration motor | Drive it through a transistor with a flyback diode |
+| SSD1306 128x64 display | I2C |
+| LiPo battery and charger | For wearing it |
+
+To run it, install the **Adafruit SSD1306** and **Adafruit GFX** libraries, upload, and tune `TRIGGER_RATIO` and `MIN_LEVEL`.
+
+**Limit:** it reacts to loud, continuous sounds and cannot tell a doorbell from other noise. Recognising specific sounds would need a trained audio classifier.
+
+---
+
+**Aws Gharaibeh** · Mechatronics engineering student · [All my projects](https://github.com/awsalgharaibeh) · [LinkedIn](https://www.linkedin.com/in/aws-gharaibeh-ba1755332/) · [Email](mailto:awsalgharaibeh@gmail.com)
